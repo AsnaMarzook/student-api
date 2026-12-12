@@ -23,19 +23,22 @@ public class StudentController {
         this.studentService = studentService;
     }
 
+    // Convert DTO to Student entity
+    private Student toEntity(StudentRequest request) {
+        return new Student(
+                request.name(),
+                request.email(),
+                request.course()
+        );
+    }
+
     // Create a student
     @PostMapping
     public ResponseEntity<Student> createStudent(
             @Valid @RequestBody StudentRequest request) {
 
-        Student student = new Student(
-                request.getName(),
-                request.getEmail(),
-                request.getCourse()
-        );
-
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(studentService.createStudent(student));
+                .body(studentService.createStudent(toEntity(request)));
     }
 
     // Retrieve all students
@@ -61,14 +64,8 @@ public class StudentController {
             @PathVariable("id") Long id,
             @Valid @RequestBody StudentRequest request) {
 
-        Student student = new Student(
-                request.getName(),
-                request.getEmail(),
-                request.getCourse()
-        );
-
         return ResponseEntity.ok(
-                studentService.updateStudent(id, student));
+                studentService.updateStudent(id, toEntity(request)));
     }
 
     // Delete a student
