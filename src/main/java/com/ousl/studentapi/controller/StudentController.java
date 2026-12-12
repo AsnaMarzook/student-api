@@ -1,6 +1,7 @@
 
 package com.ousl.studentapi.controller;
 
+import com.ousl.studentapi.dto.StudentRequest;
 import com.ousl.studentapi.entity.Student;
 import com.ousl.studentapi.service.StudentService;
 
@@ -25,7 +26,13 @@ public class StudentController {
     // Create a student
     @PostMapping
     public ResponseEntity<Student> createStudent(
-            @Valid @RequestBody Student student) {
+            @Valid @RequestBody StudentRequest request) {
+
+        Student student = new Student(
+                request.getName(),
+                request.getEmail(),
+                request.getCourse()
+        );
 
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(studentService.createStudent(student));
@@ -52,7 +59,13 @@ public class StudentController {
     @PutMapping("/{id}")
     public ResponseEntity<Student> updateStudent(
             @PathVariable("id") Long id,
-            @Valid @RequestBody Student student) {
+            @Valid @RequestBody StudentRequest request) {
+
+        Student student = new Student(
+                request.getName(),
+                request.getEmail(),
+                request.getCourse()
+        );
 
         return ResponseEntity.ok(
                 studentService.updateStudent(id, student));
