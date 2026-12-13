@@ -1,3 +1,4 @@
+
 # Stage 1: Build the Spring Boot application
 FROM eclipse-temurin:17-jdk-jammy AS build
 
@@ -15,6 +16,12 @@ RUN ./mvnw clean package -DskipTests -B
 
 # Stage 2: Run the application
 FROM eclipse-temurin:17-jre-jammy
+
+# Apply operating system security updates
+RUN apt-get update && \
+    apt-get upgrade -y && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
